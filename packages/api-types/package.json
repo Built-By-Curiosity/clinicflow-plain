@@ -1,0 +1,15 @@
+{
+  "name": "@clinicflow/api-types",
+  "version": "0.0.0",
+  "private": true,
+  "description": "TypeScript types generated from the API's OpenAPI spec. Do not edit by hand - run `npm run api-types` at the repo root.",
+  "types": "src/index.ts",
+  "main": "src/index.ts",
+  "scripts": {
+    "generate": "openapi-typescript openapi.json -o src/schema.d.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "openapi-typescript": "^7.13.0"
+  }
+}

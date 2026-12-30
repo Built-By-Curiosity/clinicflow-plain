@@ -1,0 +1,42 @@
+{
+  "name": "clinicflow",
+  "private": true,
+  "version": "0.0.0",
+  "description": "ClinicFlow - appointment and patient intake for small clinics (BMAD vs plain PoC)",
+  "workspaces": [
+    "packages/*",
+    "apps/web"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:api": "uv --directory apps/api run uvicorn clinicflow_api.main:app_factory --factory --reload --port 8000",
+    "dev:web": "npm run dev -w @clinicflow/web",
+    "build": "npm run build -w @clinicflow/web",
+    "lint": "npm run lint:web && npm run lint:api",
+    "lint:web": "eslint . && prettier --check .",
+    "lint:api": "uv --directory apps/api run ruff check . && uv --directory apps/api run ruff format --check .",
+    "typecheck": "npm run typecheck:web && npm run typecheck:api",
+    "typecheck:web": "npm run typecheck --workspaces --if-present",
+    "typecheck:api": "uv --directory apps/api run mypy",
+    "test": "npm run test:api",
+    "test:api": "uv --directory apps/api run pytest",
+    "e2e": "npm run e2e -w @clinicflow/web",
+    "api-types": "uv --directory apps/api run python -m clinicflow_api.export_openapi ../../packages/api-types/openapi.json && npm run generate -w @clinicflow/api-types",
+    "db:upgrade": "uv --directory apps/api run alembic upgrade head",
+    "db:seed": "uv --directory apps/api run python -m clinicflow_api.seed",
+    "db:revision": "uv --directory apps/api run alembic revision --autogenerate -m",
+    "format": "prettier --write . && uv --directory apps/api run ruff format ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.77.0"
+  }
+}

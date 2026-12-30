@@ -1,0 +1,13 @@
+node_modules
+dist
+coverage
+playwright-report
+test-results
+.claude
+_bmad
+apps/api
+docs
+package-lock.json
+# generated from the API's OpenAPI spec
+packages/api-types/openapi.json
+packages/api-types/src/schema.d.ts
